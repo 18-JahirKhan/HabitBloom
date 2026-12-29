@@ -1,52 +1,65 @@
 function Header() {
+  const today = new Date();
+
+  const formattedDate = today.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+
   return (
-    <header className="w-full bg-white border-b border-purple-100 px-6 py-4 flex items-center justify-between">
+    <header className="w-full bg-[#FFFEF8] border-b border-[#E8E6D9] px-5 md:px-8 py-4 flex items-center justify-between">
 
-      {/* Logo Section */}
+      {/* Logo and Brand */}
       <div className="flex items-center gap-3">
-
-        <div className="w-11 h-11 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl">
-          🌸
+        <div className="w-12 h-12 rounded-2xl bg-[#E8EEDC] flex items-center justify-center text-2xl">
+          🌱
         </div>
 
         <div>
-          <h1 className="text-2xl font-bold text-purple-700">
+          <h1 className="text-2xl font-bold text-[#344C36] tracking-tight">
             HabitBloom
           </h1>
 
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-[#788078]">
             Grow a little every day
           </p>
         </div>
-
       </div>
 
       {/* Right Section */}
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-3 md:gap-6">
 
         {/* Welcome Message */}
         <div className="hidden sm:block text-right">
-          <h3 className="text-sm font-semibold text-gray-800">
+          <h2 className="text-sm font-semibold text-[#344C36]">
             Welcome Back! 👋
-          </h3>
+          </h2>
 
-          <p className="text-xs text-gray-400">
-            Keep growing every day.
+          <p className="text-xs text-[#788078] mt-1">
+            {formattedDate}
           </p>
         </div>
 
         {/* Notification */}
-        <button className="w-10 h-10 rounded-full bg-purple-50 hover:bg-purple-100 flex items-center justify-center">
+        <button
+          type="button"
+          aria-label="Notifications"
+          className="w-10 h-10 rounded-full bg-[#F1EBDD] hover:bg-[#E8EEDC] flex items-center justify-center text-lg transition"
+        >
           🔔
         </button>
 
         {/* Profile */}
-        <div className="w-11 h-11 rounded-full bg-purple-200 border-2 border-purple-300 flex items-center justify-center text-xl cursor-pointer">
+        <button
+          type="button"
+          aria-label="User profile"
+          className="w-11 h-11 rounded-full bg-[#DCE8D1] border-2 border-[#A8BE91] flex items-center justify-center text-xl hover:scale-105 transition"
+        >
           👤
-        </div>
+        </button>
 
       </div>
-
     </header>
   );
 }
